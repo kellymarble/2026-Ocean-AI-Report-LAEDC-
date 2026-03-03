@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ocean AI — California Modernization Strategy</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep: #050e1a;
+    --navy: #0a1f3d;
+    --ocean: #0d3b6e;
+    --teal: #1a8fa8;
+    --foam: #5ec8d8;
+    --sand: #e8dcc8;
+    --gold: #c9a84c;
+    --white: #f5f2ee;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    background: var(--deep);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* BACKGROUND */
+  .ocean-bg {
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, #0d3b6e33 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, #1a8fa820 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, #0a1f3d 0%, #050e1a 100%);
+  }
+  .wave-lines {
+    position: fixed; inset: 0; z-index: 0; opacity: 0.04;
+    background-image: repeating-linear-gradient(-20deg, transparent, transparent 60px, var(--foam) 60px, var(--foam) 61px);
+    animation: waveDrift 20s linear infinite;
+  }
+  @keyframes waveDrift { to { background-position: 200px 200px; } }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.5rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(to bottom, rgba(5,14,26,0.92) 0%, transparent 100%);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    transition: background 0.3s;
+  }
+  nav.scrolled { background: rgba(5,14,26,0.96); }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; letter-spacing: 0.05em; color: var(--foam);
+    position: relative; z-index: 200;
+  }
+  .logo span { color: var(--gold); font-style: italic; }
+  nav ul { display: flex; gap: 2.5rem; list-style: none; }
+  nav ul a {
+    color: var(--sand); text-decoration: none; font-size: 0.85rem;
+    letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7;
+    transition: opacity 0.3s, color 0.3s;
+  }
+  nav ul a:hover { opacity: 1; color: var(--foam); }
+
+  /* Hamburger */
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; padding: 8px; z-index: 200;
+    background: none; border: none;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--foam); transition: all 0.3s; transform-origin: center;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none; position: fixed; inset: 0; z-index: 150;
+    background: rgba(5,14,26,0.99);
+    flex-direction: column; justify-content: center; align-items: center; gap: 2.5rem;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .mobile-menu.open { display: flex; opacity: 1; }
+  .mobile-menu a {
+    font-family: 'Playfair Display', serif; font-size: 2rem;
+    color: var(--white); text-decoration: none; transition: color 0.3s;
+  }
+  .mobile-menu a:active { color: var(--foam); }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .d1 { transition-delay: 0.1s; }
+  .d2 { transition-delay: 0.2s; }
+  .d3 { transition-delay: 0.3s; }
+  .d4 { transition-delay: 0.4s; }
+
+  /* HERO */
+  .hero {
+    position: relative; z-index: 1;
+    min-height: 100vh; min-height: 100svh;
+    display: flex; align-items: center;
+    padding: 7rem 4rem 5rem;
+  }
+  .hero-inner { max-width: 860px; width: 100%; }
+
+  .eyebrow {
+    font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--foam); margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 6vw, 5.5rem);
+    line-height: 1.06; font-weight: 700; margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+  .hero h1 em { font-style: italic; color: var(--foam); }
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.15rem); line-height: 1.75;
+    max-width: 560px; color: var(--sand); margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+
+  /* Desktop hero stats */
+  .hero-stat-row {
+    position: absolute; bottom: 4rem; right: 4rem;
+    display: flex; gap: 3rem;
+    opacity: 0; animation: fadeUp 0.8s ease 1s forwards;
+  }
+  .hero-stat h3 {
+    font-family: 'Playfair Display', serif; font-size: 2.2rem;
+    color: var(--foam); font-weight: 400;
+  }
+  .hero-stat p {
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--sand); opacity: 0.6; margin-top: 0.25rem;
+  }
+
+  /* Mobile hero stats - hidden by default, shown on mobile */
+  .hero-stats-mobile {
+    display: none;
+    margin-top: 2.5rem; padding-top: 2rem;
+    border-top: 1px solid rgba(94,200,216,0.15);
+    flex-wrap: wrap; gap: 1.75rem;
+    opacity: 0; animation: fadeUp 0.8s ease 1s forwards;
+  }
+  .hero-stats-mobile .hero-stat h3 { font-size: 1.8rem; }
+  .hero-stats-mobile .hero-stat p { font-size: 0.7rem; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* BUTTONS */
+  .btn-primary {
+    background: var(--teal); color: var(--deep);
+    padding: 1rem 2.25rem; border: none;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    font-weight: 500; letter-spacing: 0.08em;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    transition: background 0.3s, transform 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-primary:hover { background: var(--foam); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--sand);
+    padding: 1rem 2.25rem; border: 1px solid rgba(232,220,200,0.3);
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    letter-spacing: 0.08em; cursor: pointer; text-decoration: none; display: inline-block;
+    transition: border-color 0.3s, color 0.3s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-outline:hover { border-color: var(--foam); color: var(--foam); }
+
+  /* DIVIDER */
+  .section-divider {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; gap: 1.5rem;
+    padding: 0 4rem;
+  }
+  .divider-line { height: 1px; flex: 1; background: linear-gradient(to right, transparent, var(--teal), transparent); }
+  .divider-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); white-space: nowrap; }
+
+  /* SECTION BASE */
+  section { position: relative; z-index: 1; padding: 6rem 4rem; }
+  .section-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--foam); margin-bottom: 1rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 3.5vw, 3rem); margin-bottom: 1.5rem; line-height: 1.2; }
+  .section-body { font-size: 1rem; line-height: 1.8; color: var(--sand); max-width: 600px; opacity: 0.85; }
+
+  /* CONTEXT BAND */
+  .context-band { position: relative; z-index: 1; background: var(--navy); border-top: 1px solid rgba(94,200,216,0.1); border-bottom: 1px solid rgba(94,200,216,0.1); }
+  .context-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .context-item { padding: 3rem 2.5rem; border-right: 1px solid rgba(94,200,216,0.08); }
+  .context-item:last-child { border-right: none; }
+  .context-num { font-family: 'Playfair Display', serif; font-size: 2.8rem; color: var(--gold); font-weight: 400; display: block; line-height: 1; margin-bottom: 0.75rem; }
+  .context-label { font-size: 0.82rem; line-height: 1.55; color: var(--sand); opacity: 0.7; }
+
+  /* OFFERINGS */
+  .offerings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(94,200,216,0.08); margin-top: 4rem; }
+  .offering-card { background: var(--deep); padding: 3rem 2.5rem; transition: background 0.3s; position: relative; overflow: hidden; }
+  .offering-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(to right, var(--teal), var(--foam));
+    transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease;
+  }
+  .offering-card:hover { background: var(--navy); }
+  .offering-card:hover::before { transform: scaleX(1); }
+  .card-num { font-family: 'Playfair Display', serif; font-size: 4rem; color: rgba(94,200,216,0.08); font-weight: 700; line-height: 1; margin-bottom: 1.25rem; }
+  .card-tag { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.6rem; }
+  .card-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: 0.9rem; line-height: 1.3; }
+  .card-body { font-size: 0.88rem; line-height: 1.75; color: var(--sand); opacity: 0.75; margin-bottom: 1.25rem; }
+  .card-targets { display: flex; flex-direction: column; gap: 0.5rem; }
+  .card-target { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.82rem; color: var(--sand); opacity: 0.65; line-height: 1.4; }
+  .card-target::before { content: ''; width: 5px; height: 5px; background: var(--foam); border-radius: 50%; flex-shrink: 0; margin-top: 0.35rem; }
+
+  /* QUOTE BAND */
+  .quote-band {
+    position: relative; z-index: 1; padding: 5rem 4rem; text-align: center;
+    background: var(--ocean); border-top: 1px solid rgba(94,200,216,0.1); border-bottom: 1px solid rgba(94,200,216,0.1); overflow: hidden;
+  }
+  .quote-band::before {
+    content: '\201C'; position: absolute; font-family: 'Playfair Display', serif;
+    font-size: 20rem; color: rgba(94,200,216,0.04); top: -4rem; left: 2rem; line-height: 1; pointer-events: none;
+  }
+  .quote-text { font-family: 'Playfair Display', serif; font-size: clamp(1.3rem, 2.5vw, 2rem); font-style: italic; max-width: 680px; margin: 0 auto 1.25rem; line-height: 1.5; position: relative; z-index: 1; }
+  .quote-source { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--foam); opacity: 0.7; }
+
+  /* PYRAMID */
+  .pyramid-section { background: linear-gradient(to bottom, var(--deep), var(--navy)); }
+  .pyramid-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; margin-top: 4rem; }
+  .pyramid-visual { display: flex; flex-direction: column; gap: 0.5rem; }
+  .pyramid-layer { display: flex; align-items: center; gap: 1.5rem; padding: 1.2rem 1.75rem; border-left: 2px solid; transition: all 0.3s; cursor: default; }
+  .pyramid-layer:hover { background: rgba(94,200,216,0.04); padding-left: 2.25rem; }
+  .layer-1 { border-color: rgba(94,200,216,0.3); }
+  .layer-2 { border-color: rgba(94,200,216,0.45); }
+  .layer-3 { border-color: rgba(94,200,216,0.6); }
+  .layer-4 { border-color: rgba(94,200,216,0.75); }
+  .layer-5 { border-color: var(--foam); }
+  .layer-label { font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--foam); width: 72px; flex-shrink: 0; opacity: 0.55; }
+  .layer-name { font-family: 'Playfair Display', serif; font-size: 1rem; flex: 1; }
+  .layer-sub { font-size: 0.75rem; color: var(--sand); opacity: 0.5; text-align: right; line-height: 1.4; }
+
+  /* SECTORS */
+  .sectors-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 2.5rem; }
+  .sector-pill { padding: 0.55rem 1.25rem; border: 1px solid rgba(94,200,216,0.2); font-size: 0.8rem; color: var(--sand); opacity: 0.7; transition: all 0.3s; cursor: default; }
+  .sector-pill:hover { border-color: var(--foam); color: var(--foam); opacity: 1; background: rgba(94,200,216,0.04); }
+
+  /* CTA */
+  .cta-section { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .cta-title { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 3.5vw, 3rem); line-height: 1.2; }
+  .cta-title em { font-style: italic; color: var(--foam); }
+  .cta-right { display: flex; flex-direction: column; gap: 1.5rem; }
+  .cta-desc { font-size: 1rem; line-height: 1.7; color: var(--sand); opacity: 0.8; }
+  .cta-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .cta-note { font-size: 0.75rem; color: var(--sand); opacity: 0.4; }
+
+  /* FOOTER */
+  footer { position: relative; z-index: 1; padding: 2.5rem 4rem; border-top: 1px solid rgba(94,200,216,0.08); display: flex; justify-content: space-between; align-items: center; }
+  .footer-brand { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--foam); }
+  .footer-tagline { font-size: 0.78rem; color: var(--sand); opacity: 0.4; font-style: italic; font-family: 'Playfair Display', serif; }
+  .footer-url { font-size: 0.75rem; color: var(--sand); opacity: 0.4; letter-spacing: 0.1em; }
+
+  /* ══════════════════════════════════
+     TABLET ≤ 1024px
+  ══════════════════════════════════ */
+  @media (max-width: 1024px) {
+    nav { padding: 1.4rem 2.5rem; }
+    .hero { padding: 7rem 2.5rem 5rem; }
+    section { padding: 5rem 2.5rem; }
+    .section-divider { padding: 0 2.5rem; }
+    .context-grid { grid-template-columns: repeat(2, 1fr); }
+    .context-item { border-bottom: 1px solid rgba(94,200,216,0.08); }
+    .context-item:nth-child(2) { border-right: none; }
+    .context-item:nth-child(3), .context-item:nth-child(4) { border-bottom: none; }
+    .offerings-grid { grid-template-columns: repeat(2, 1fr); }
+    .pyramid-wrapper { gap: 3.5rem; }
+    .hero-stat-row { right: 2.5rem; }
+    footer { padding: 2rem 2.5rem; }
+    .quote-band { padding: 4rem 2.5rem; }
+  }
+
+  /* ══════════════════════════════════
+     MOBILE ≤ 768px
+  ══════════════════════════════════ */
+  @media (max-width: 768px) {
+    /* Nav */
+    nav { padding: 1rem 1.25rem; }
+    nav ul { display: none; }
+    .hamburger { display: flex; }
+
+    /* Hero */
+    .hero { padding: 5.5rem 1.25rem 3rem; align-items: flex-start; }
+    .hero h1 { font-size: 2.2rem; line-height: 1.1; }
+    .hero h1 br { display: none; }
+    .hero-sub { font-size: 1rem; max-width: 100%; }
+    .hero-cta { flex-direction: column; }
+    .btn-primary, .btn-outline { width: 100%; text-align: center; padding: 1rem; }
+    .hero-stat-row { display: none; }
+    .hero-stats-mobile { display: flex; }
+
+    /* Sections */
+    section { padding: 3.5rem 1.25rem; }
+    .section-divider { padding: 0 1.25rem; }
+    .section-title { font-size: 1.75rem; }
+    .section-body { font-size: 0.95rem; max-width: 100%; }
+
+    /* Context band */
+    .context-grid { grid-template-columns: 1fr 1fr; }
+    .context-item {
+      padding: 1.75rem 1rem;
+      border-right: 1px solid rgba(94,200,216,0.08) !important;
+      border-bottom: 1px solid rgba(94,200,216,0.08) !important;
+    }
+    .context-item:nth-child(2n) { border-right: none !important; }
+    .context-item:nth-child(3), .context-item:nth-child(4) { border-bottom: none !important; }
+    .context-num { font-size: 2rem; }
+    .context-label { font-size: 0.76rem; }
+
+    /* Offerings — single column, fully visible */
+    #offerings { padding-top: 3.5rem !important; }
+    .offerings-grid { grid-template-columns: 1fr; margin-top: 2rem; }
+    .offering-card { padding: 2rem 1.5rem; }
+    .card-num { font-size: 3rem; margin-bottom: 0.9rem; }
+    .card-title { font-size: 1.2rem; }
+    .card-body { font-size: 0.9rem; }
+    .card-target { font-size: 0.84rem; }
+
+    /* Quote */
+    .quote-band { padding: 3rem 1.25rem; }
+    .quote-text { font-size: 1.25rem; }
+
+    /* Pyramid — stacked */
+    .pyramid-wrapper { grid-template-columns: 1fr; gap: 2.5rem; margin-top: 2rem; }
+    .pyramid-layer { padding: 1rem 1rem; gap: 0.85rem; }
+    .layer-label { width: 55px; font-size: 0.58rem; }
+    .layer-name { font-size: 0.95rem; }
+    .layer-sub { white-space: normal; font-size: 0.72rem; text-align: left; }
+
+    /* Sectors */
+    .sectors-row { gap: 0.5rem; margin-top: 1.75rem; }
+    .sector-pill { padding: 0.5rem 0.9rem; font-size: 0.78rem; }
+
+    /* CTA */
+    .cta-section { grid-template-columns: 1fr; gap: 2rem; padding: 3.5rem 1.25rem; }
+    .cta-title { font-size: 2rem; }
+    .cta-actions { flex-direction: column; }
+    .cta-actions .btn-primary,
+    .cta-actions .btn-outline { width: 100%; text-align: center; }
+
+    /* Footer */
+    footer { flex-direction: column; gap: 0.6rem; text-align: center; padding: 2rem 1.25rem; }
+    .footer-tagline { display: none; }
+  }
+
+  /* ══════════════════════════════════
+     SMALL PHONES ≤ 390px
+  ══════════════════════════════════ */
+  @media (max-width: 390px) {
+    .hero h1 { font-size: 1.9rem; }
+    .section-title { font-size: 1.55rem; }
+    .context-grid { grid-template-columns: 1fr; }
+    .context-item { border-right: none !important; }
+    .context-item:last-child { border-bottom: none !important; }
+    .hero-stats-mobile { flex-direction: column; gap: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ocean-bg"></div>
+<div class="wave-lines"></div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="logo">Ocean <span>AI</span></div>
+  <ul>
+    <li><a href="#context">Context</a></li>
+    <li><a href="#offerings">Offerings</a></li>
+    <li><a href="#strategy">Strategy</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#context" onclick="closeMenu()">Context</a>
+  <a href="#offerings" onclick="closeMenu()">Offerings</a>
+  <a href="#strategy" onclick="closeMenu()">Strategy</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">California Growth Strategy · 2026–2030</p>
+    <h1>California's next phase<br>of growth will come from<br><em>modernization.</em></h1>
+    <p class="hero-sub">Ocean AI helps California organizations transform through AI — compressing costs, accelerating workforce capability, and building institutional scale in an era of uneven growth.</p>
+    <div class="hero-cta">
+      <a href="#offerings" class="btn-primary">Explore Offerings</a>
+      <a href="#contact" class="btn-outline">Start a Conversation</a>
+    </div>
+    <!-- Inline stats for mobile only -->
+    <div class="hero-stats-mobile">
+      <div class="hero-stat"><h3>130%</h3><p>LA energy<br>cost premium</p></div>
+      <div class="hero-stat"><h3>#1</h3><p>California in<br>venture capital</p></div>
+      <div class="hero-stat"><h3>24mo</h3><p>Strategic window<br>LAEDC 2026</p></div>
+    </div>
+  </div>
+  <!-- Absolute stats for desktop only -->
+  <div class="hero-stat-row">
+    <div class="hero-stat"><h3>130%</h3><p>LA energy<br>cost premium</p></div>
+    <div class="hero-stat"><h3>#1</h3><p>California in<br>venture capital</p></div>
+    <div class="hero-stat"><h3>24mo</h3><p>Strategic window<br>LAEDC 2026</p></div>
+  </div>
+</section>
+
+<!-- CONTEXT -->
+<div class="section-divider" id="context">
+  <div class="divider-line"></div>
+  <span class="divider-label">The California Context</span>
+  <div class="divider-line"></div>
+</div>
+
+<div class="context-band">
+  <div class="context-grid">
+    <div class="context-item reveal">
+      <span class="context-num">54.9%</span>
+      <p class="context-label">Higher real estate costs in LA vs. national average — AI is not optional, it's margin protection.</p>
+    </div>
+    <div class="context-item reveal d1">
+      <span class="context-num">37.4%</span>
+      <p class="context-label">LA tax premium over national average, intensifying pressure on every operating cost line.</p>
+    </div>
+    <div class="context-item reveal d2">
+      <span class="context-num">Top 10</span>
+      <p class="context-label">California ranking for AI businesses nationally — Southern CA positioned for AI capital surges.</p>
+    </div>
+    <div class="context-item reveal d3">
+      <span class="context-num">Uneven</span>
+      <p class="context-label">Job growth diverging by sector — Education & Health expanding while manufacturing contracts.</p>
+    </div>
+  </div>
+</div>
+
+<!-- OFFERINGS -->
+<section id="offerings" style="padding-top: 6rem;">
+  <div class="section-label reveal">Our Offerings</div>
+  <h2 class="section-title reveal">Six pillars of AI-driven<br>California modernization</h2>
+  <p class="section-body reveal">Built directly on LAEDC 2026 Forecast findings — each offering targets a real pressure point in the California growth landscape.</p>
+
+  <div class="offerings-grid">
+    <div class="offering-card reveal">
+      <div class="card-num">01</div>
+      <div class="card-tag">Cost Infrastructure</div>
+      <h3 class="card-title">AI as Margin Protection</h3>
+      <p class="card-body">In LA's high-cost environment, AI isn't a trend — it's an operational necessity. We help organizations deploy AI for workforce efficiency, administrative compression, and workflow automation.</p>
+      <div class="card-targets">
+        <div class="card-target">Workforce efficiency acceleration</div>
+        <div class="card-target">Administrative cost compression</div>
+        <div class="card-target">Decision-support in volatility</div>
+      </div>
+    </div>
+
+    <div class="offering-card reveal d1">
+      <div class="card-num">02</div>
+      <div class="card-tag">Vertical Tracks</div>
+      <h3 class="card-title">Sector-Specific AI Modules</h3>
+      <p class="card-body">Job growth is diverging. We build repeatable, sector-specific AI curriculum and advisory templates aligned to where California's economy is actually growing.</p>
+      <div class="card-targets">
+        <div class="card-target">Healthcare workflow automation</div>
+        <div class="card-target">Government admin optimization</div>
+        <div class="card-target">Construction cost & compliance</div>
+        <div class="card-target">Trade & logistics forecasting</div>
+      </div>
+    </div>
+
+    <div class="offering-card reveal d2">
+      <div class="card-num">03</div>
+      <div class="card-tag">Workforce Strategy</div>
+      <h3 class="card-title">AI Literacy & Certification</h3>
+      <p class="card-body">Southern California needs modernization paired with diversification. We license modular AI literacy curriculum to workforce boards and build certification pathways tied to industry demand.</p>
+      <div class="card-targets">
+        <div class="card-target">Workforce board licensing</div>
+        <div class="card-target">ETP grant-aligned programs</div>
+        <div class="card-target">Industry-demand certifications</div>
+      </div>
+    </div>
+
+    <div class="offering-card reveal">
+      <div class="card-num">04</div>
+      <div class="card-tag">Demographics Opportunity</div>
+      <h3 class="card-title">AI for Experienced Professionals</h3>
+      <p class="card-body">California's population growth is driven by older residents. We develop targeted upskilling for mid-career and late-career professionals, small healthcare operators, and independent contractors.</p>
+      <div class="card-targets">
+        <div class="card-target">"AI for Experienced Professionals" certification</div>
+        <div class="card-target">Small healthcare operator AI adoption</div>
+        <div class="card-target">Independent contractor AI tools</div>
+      </div>
+    </div>
+
+    <div class="offering-card reveal d1">
+      <div class="card-num">05</div>
+      <div class="card-tag">Capital Ecosystem</div>
+      <h3 class="card-title">Cross-Sector AI Executive Forums</h3>
+      <p class="card-body">California is #1 in venture capital and business starts. We convene AI executive forums that connect capital with traditional sectors — elevating Ocean AI from workshop provider to ecosystem architect.</p>
+      <div class="card-targets">
+        <div class="card-target">Cross-sector AI forums</div>
+        <div class="card-target">Regional adoption coalition</div>
+        <div class="card-target">AI capital + traditional sector bridge</div>
+      </div>
+    </div>
+
+    <div class="offering-card reveal d2">
+      <div class="card-num">06</div>
+      <div class="card-tag">Public Sector</div>
+      <h3 class="card-title">Government AI Modernization</h3>
+      <p class="card-body">Revenue volatility and elevated unemployment are straining public agencies. We offer AI readiness assessments, digital modernization playbooks, and grant-funded implementation pilots for municipalities.</p>
+      <div class="card-targets">
+        <div class="card-target">AI readiness assessments</div>
+        <div class="card-target">Grant-funded implementation pilots</div>
+        <div class="card-target">Multi-year municipal contracts</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-band">
+  <p class="quote-text reveal">"Strategic choices in the next 24 months matter."</p>
+  <p class="quote-source reveal d1">LAEDC 2026 Economic Forecast</p>
+</div>
+
+<!-- STRATEGY / PYRAMID -->
+<section id="strategy" class="pyramid-section">
+  <div class="section-label reveal">Scalability Model</div>
+  <h2 class="section-title reveal">Five layers of institutional scale</h2>
+
+  <div class="pyramid-wrapper">
+    <div class="pyramid-visual">
+      <div class="pyramid-layer layer-1 reveal">
+        <span class="layer-label">Layer 1</span>
+        <span class="layer-name">Workshops</span>
+        <span class="layer-sub">Cash Flow Engine</span>
+      </div>
+      <div class="pyramid-layer layer-2 reveal d1">
+        <span class="layer-label">Layer 2</span>
+        <span class="layer-name">Sector Curriculum</span>
+        <span class="layer-sub">Repeatable IP</span>
+      </div>
+      <div class="pyramid-layer layer-3 reveal d2">
+        <span class="layer-label">Layer 3</span>
+        <span class="layer-name">Workforce Licensing</span>
+        <span class="layer-sub">Public Recurring Revenue</span>
+      </div>
+      <div class="pyramid-layer layer-4 reveal d3">
+        <span class="layer-label">Layer 4</span>
+        <span class="layer-name">Executive Forums</span>
+        <span class="layer-sub">Influence & Capital Alignment</span>
+      </div>
+      <div class="pyramid-layer layer-5 reveal d4">
+        <span class="layer-label">Layer 5</span>
+        <span class="layer-name">AI Modernization Consortium</span>
+        <span class="layer-sub">Institutional Scale</span>
+      </div>
+    </div>
+
+    <div>
+      <p class="section-body reveal" style="margin-bottom: 1.75rem;">Our five-layer model is designed for compounding returns — each layer funds and legitimizes the next, building toward regional AI ecosystem leadership.</p>
+      <p class="section-body reveal d1" style="margin-bottom: 2.5rem;">Starting with high-velocity workshops and ending with a California AI Modernization Consortium, Ocean AI becomes indispensable infrastructure for the state's economic transition.</p>
+      <div class="sectors-row" id="sectors">
+        <div class="sector-pill reveal">Healthcare</div>
+        <div class="sector-pill reveal d1">Manufacturing</div>
+        <div class="sector-pill reveal d2">Construction</div>
+        <div class="sector-pill reveal d3">Government</div>
+        <div class="sector-pill reveal">Tourism</div>
+        <div class="sector-pill reveal d1">Distribution</div>
+        <div class="sector-pill reveal d2">Social Services</div>
+        <div class="sector-pill reveal d3">Trade & Logistics</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="cta-section">
+  <div>
+    <div class="section-label reveal">Get Started</div>
+    <h2 class="cta-title reveal">Your lane is<br><em>modernization.</em><br>Let's build it.</h2>
+  </div>
+  <div class="cta-right reveal">
+    <p class="cta-desc">Whether you need a sector-specific AI workshop, a workforce board partnership, a municipal readiness assessment, or a seat at our AI executive forums — Ocean AI is your strategic partner for California's next chapter.</p>
+    <div class="cta-actions">
+      <a href="mailto:hello@oceanlifestyle.org" class="btn-primary">Request a Strategy Session</a>
+      <a href="https://www.oceanlifestyle.org" class="btn-outline">Visit oceanlifestyle.org</a>
+    </div>
+    <p class="cta-note">Aligned with LAEDC 2026 Forecast findings · Southern California · 2026–2030</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Ocean AI</div>
+  <div class="footer-tagline">California's Modernization Partner</div>
+  <div class="footer-url">oceanlifestyle.org</div>
+</footer>
+
+<script>
+  /* Hamburger */
+  function toggleMenu() {
+    const h = document.getElementById('hamburger');
+    const m = document.getElementById('mobileMenu');
+    const open = h.classList.toggle('open');
+    m.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  function closeMenu() {
+    document.getElementById('hamburger').classList.remove('open');
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+  /* Scroll reveal — very low threshold so nothing stays hidden on mobile */
+  const ro = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        ro.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.02, rootMargin: '0px 0px 0px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+  /* Sticky nav */
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  }, { passive: true });
+</script>
+</body>
+</html>
